@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品卡片</title>
+    <style>
+        /* ===== 主题变量：颜色集中管理，换肤只改这里 ===== */
+        :root {
+            --primary: #409eff;   /* 主题蓝：按钮、现价强调 */
+            --bg: #f5f7fa;        /* 页面浅灰背景 */
+            --text: #333;         /* 主文字色 */
+            --muted: #999;        /* 次要文字（原价划线） */
+        }
+
+        /* ===== 页面：让卡片居中显示 ===== */
+        body {
+            margin: 0;                                  /* 清掉 body 默认外边距 */
+            min-height: 100vh;                          /* 至少占满一屏高，居中才有空间 */
+            display: flex;                              /* 开启弹性布局 */
+            justify-content: center;                    /* 水平居中 */
+            align-items: center;                        /* 垂直居中 */
+            background: var(--bg);                      /* 浅灰背景衬托白卡 */
+            font-family: "Microsoft YaHei", sans-serif; /* 中文字体 */
+        }
+
+        /* ===== 卡片外壳 ===== */
+        .card {
+            width: 300px;                                      /* 卡片固定宽度 */
+            background: #fff;                                  /* 白底 */
+            border-radius: 16px;                               /* 大圆角，现代感 */
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);        /* 柔和阴影，浮起感 */
+            overflow: hidden;                                  /* 顶部图片圆角裁切 */
+        }
+
+        /* ===== 图片区 ===== */
+        .thumb {
+            overflow: hidden;                                  /* 图片放大时裁切在圆角内（伏笔） */
+        }
+        .thumb img {
+            display: block;                                    /* 去底部空隙 */
+            width: 100%;                                       /* 撑满卡片宽度 */
+            height: 180px;                                     /* 固定高度，整齐 */
+            object-fit: cover;                                 /* 按比例裁剪填满，不变形 */
+        }
+
+        /* ===== 标题 / 描述 ===== */
+        .title {
+            margin: 16px 16px 8px;                             /* 上16 左右16 下8 */
+            font-size: 18px;
+            color: var(--text);
+        }
+        .desc {
+            margin: 0 16px 12px;                               /* 左右16 下12，文字不贴边 */
+            font-size: 14px;
+            color: var(--muted);                               /* 灰色次要文字 */
+            line-height: 1.5;                                  /* 行高，读着舒服 */
+        }
+
+        /* ===== 价格行：两端对齐 ===== */
+        .price-row {
+            display: flex;                                     /* 开启 flex */
+            justify-content: space-between;                    /* 现价左、原价右，两端散开 */
+            align-items: center;                               /* 垂直居中对齐 */
+            margin: 0 16px 16px;                               /* 左右16 下16 */
+        }
+        .price {
+            color: var(--primary);                             /* 主题蓝，醒目 */
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .old {
+            color: var(--muted);                               /* 灰色 */
+            font-size: 14px;
+            /* del 标签浏览器默认就带删除线，无需再写 */
+        }
+
+        /* ===== 按钮 + 悬停 ===== */
+        .btn {
+            display: block;                                    /* 块级，独占一行 */
+            margin: 0 16px 16px;                               /* 左右16 下16，不贴边 */
+            padding: 10px;                                     /* 内边距，点击区域大 */
+            background: var(--primary);                        /* 主题蓝底 */
+            color: #fff;                                       /* 白字 */
+            text-align: center;                                /* 文字居中 */
+            text-decoration: none;                             /* 去 a 默认下划线 */
+            border-radius: 8px;                                /* 小圆角 */
+            transition: all 0.2s;                              /* 过渡写在常态（铁律） */
+        }
+        .btn:hover {
+            background: #66b1ff;                               /* 悬停变浅蓝 */
+            transform: translateY(-2px);                       /* 轻微上浮 2px */
+            box-shadow: 0 4px 12px rgba(64, 158, 255, 0.4);    /* 蓝色投影 */
+        }
+    </style>
+</head>
+<body>
+    <article class="card">
+        <div class="thumb">
+            <img src="https://picsum.photos/seed/shop1/400/300" alt="商品图 1">
+        </div>
+        <h3 class="title">无线蓝牙耳机</h3>
+        <p class="desc">主动降噪，续航 30 小时</p>
+        <div class="price-row">
+            <strong class="price">¥199</strong>
+            <del class="old">¥299</del>
+        </div>
+        <a href="#" class="btn">加入购物车</a>
+    </article>
+</body>
+</html>
