@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商品卡片 · 详细讲解文档</title>
+<style>
+:root { --primary: #409eff; --primary-dark: #2c7be5; --primary-light: #e6f0ff; --text: #2b2f36; --muted: #8a94a6; --bg: #f4f7fb; --card: #fff; --border: #e3e9f2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif; color: var(--text); line-height: 1.75; background: var(--bg); }
+.hero { background: linear-gradient(135deg, #0e2a52, #1a4a8d); color: #fff; padding: 40px 24px 36px; text-align: center; }
+.hero h1 { font-size: 28px; margin-bottom: 8px; }
+.hero .sub { color: #b9d4ff; font-size: 14px; }
+.tags { margin-top: 14px; }
+.tag { display: inline-block; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); color: #e6f0ff; padding: 4px 14px; border-radius: 20px; font-size: 12px; margin: 4px; }
+.wrap { max-width: 880px; margin: -20px auto 60px; padding: 0 20px; }
+.toc { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px; margin-bottom: 20px; box-shadow: 0 6px 24px rgba(20,40,80,.06); }
+.toc h2 { font-size: 16px; color: var(--primary); border-left: 4px solid var(--primary); padding-left: 12px; margin-bottom: 14px; }
+.toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
+.toc a { display: block; color: var(--primary-dark); text-decoration: none; padding: 7px 0; font-size: 14px; border-bottom: 1px dashed var(--border); transition: color .2s; }
+.toc a:hover { color: var(--primary); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; margin-bottom: 20px; box-shadow: 0 6px 24px rgba(20,40,80,.06); scroll-margin-top: 20px; }
+.card h2 { font-size: 18px; color: var(--primary); border-left: 4px solid var(--primary); padding-left: 12px; margin-bottom: 14px; }
+.card h3 { font-size: 15px; margin: 16px 0 6px; color: #1a2b45; }
+p { margin: 6px 0; font-size: 14px; }
+ul,ol { padding-left: 20px; margin: 6px 0; }
+li { margin: 4px 0; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+th,td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+th { background: var(--primary-light); color: var(--primary-dark); }
+code { background: var(--primary-light); color: var(--primary-dark); padding: 1px 6px; border-radius: 4px; font-size: 12.5px; font-family: Consolas,Monaco,monospace; }
+blockquote { border-left: 4px solid var(--primary); background: var(--bg); margin: 12px 0; padding: 10px 14px; color: var(--muted); border-radius: 0 8px 8px 0; font-size: 13px; }
+.footer { text-align: center; color: var(--muted); font-size: 12px; padding: 16px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>商品卡片 · 详细讲解文档</h1>
+  <div class="sub">前端新手练手项目 · 逐项精讲版（不含完整源码）</div>
+  <div class="tags">
+    <span class="tag">分类：纯 HTML + CSS</span>
+    <span class="tag">难度：★☆☆☆☆</span>
+    <span class="tag">预计用时：1h</span>
+    <span class="tag">技术栈：HTML5、CSS3、Flex</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="toc">
+    <h2>目录</h2>
+    <div class="toc-grid">
+      <a href="#c1">一、项目简介：商品卡片到底是什么</a>
+      <a href="#c2">二、技术栈各司其职</a>
+      <a href="#c3">三、学习目标逐条拆解</a>
+      <a href="#c4">四、页面结构怎么搭（HTML 语义）</a>
+      <a href="#c5">五、核心样式逐项精讲</a>
+      <a href="#c6">六、实现要点（详细展开）</a>
+      <a href="#c7">七、响应式与多卡片并排</a>
+      <a href="#c8">八、知识点总结</a>
+      <a href="#c9">九、常见坑与排查</a>
+      <a href="#c10">十、扩展方向</a>
+    </div>
+  </div>
+
+  <div class="card" id="c1">
+    <h2>一、项目简介：商品卡片到底是什么</h2>
+    <p><strong>商品卡片</strong>是电商页面里展示"单个商品"的迷你单元：一张图、一个名字、一段描述、一个价格、一个按钮，打包成一个独立的小方块。你在淘宝、京东的列表页看到的每一个商品格子，本质上都是它。</p>
+    <h3>为什么要拿它当练手项目</h3>
+    <p>因为它把前端最常用的一批基础技术<strong>浓缩在一个小方块里</strong>：阴影、圆角、悬停反馈、弹性对齐、价格双色排版……练会一张卡片，等于把电商前端 80% 的"零件"都摸了一遍。而且它体积小、见效快，半小时就能看到成果，非常适合新手建立信心。</p>
+    <h3>成品长什么样</h3>
+    <ul>
+      <li>整体是一张白底、圆角、带轻柔阴影的"卡片"，悬浮在浅灰背景上；</li>
+      <li>上半部分是商品图片，下半部分是文字信息（标题、描述、价格、按钮）；</li>
+      <li>鼠标移上去，卡片会有轻微反馈（阴影加深 / 按钮变色 / 图片放大等）；</li>
+      <li>多张卡片可以并排排列，窗口变窄时自动换行。</li>
+    </ul>
+    <blockquote>一句话定位：商品卡片 = 图片区 + 信息区 + 按钮区，三块拼起来的"电商最小复用单元"。</blockquote>
+  </div>
+
+  <div class="card" id="c2">
+    <h2>二、技术栈各司其职</h2>
+    <table>
+      <thead><tr><th>技术</th><th>在卡片里负责什么</th><th>为什么用</th></tr></thead>
+      <tbody>
+        <tr><td>HTML5</td><td>搭出卡片的语义结构（图、标题、描述、价格、按钮各用什么标签）</td><td>结构清晰、利于 SEO 和无障碍</td></tr>
+        <tr><td>CSS3</td><td>所有"长相"：变量、阴影、圆角、颜色、过渡动画</td><td>纯样式，不依赖 JS</td></tr>
+        <tr><td>Flex</td><td>卡片内部元素对齐（如价格行"现价靠左、原价靠右"）、多卡片并排</td><td>弹性布局，省去大量 float 兼容代码</td></tr>
+      </tbody>
+    </table>
+    <p>这三者的关系记住一句话：<strong>HTML 管"有什么"，CSS 管"长什么样"，Flex 管"怎么摆"。</strong>先写对结构，再调样式，最后用 Flex 对齐，顺序别乱。</p>
+  </div>
+
+  <div class="card" id="c3">
+    <h2>三、学习目标逐条拆解</h2>
+    <ol>
+      <li><strong>掌握 <code>box-shadow</code> 语法</strong>——让卡片"浮"起来。要学会四个核心值：水平偏移、垂直偏移、模糊半径、阴影颜色，以及怎么用半透明让阴影更自然。</li>
+      <li><strong><code>border-radius</code> 圆角应用</strong>——把方方正正的方块变成柔和的圆角卡片，数值越大越圆。</li>
+      <li><strong><code>transition</code> 过渡动画</strong>——让 hover 时的变化（变色、移动、放大）平滑发生，而不是生硬跳变。重点是：<em>transition 要写在"常态"上，不是写在 :hover 里</em>（这条后面会反复强调）。</li>
+      <li><strong>Flex 布局对齐内容</strong>——用 <code>justify-content</code> 和 <code>align-items</code> 控制元素在主轴 / 交叉轴上的位置，比如价格行两端对齐、按钮占满宽度。</li>
+    </ol>
+  </div>
+
+  <div class="card" id="c4">
+    <h2>四、页面结构怎么搭（HTML 语义）</h2>
+    <p>下面用"结构骨架"示意各部分的嵌套关系（<strong>不是完整源码</strong>，只讲标签怎么选、怎么嵌套）：</p>
+    <h3>整体嵌套思路</h3>
+    <ul>
+      <li><strong>卡片容器</strong>：用 <code>&lt;article class="card"&gt;</code> 最合适——<code>article</code> 的语义正是"一段可独立存在的内容"，一张商品卡片恰好如此（拎出来放别处也完整）。当然用 <code>div</code> 也行，只是语义弱一点。</li>
+      <li><strong>图片区</strong>：<code>&lt;div class="thumb"&gt;&lt;img&gt;&lt;/div&gt;</code>。套一层 div 是为了给图片"加框"——后面用 <code>overflow:hidden</code> 裁住圆角和放大效果。</li>
+      <li><strong>信息区</strong>：标题用 <code>&lt;h3&gt;</code>，描述用 <code>&lt;p&gt;</code>。</li>
+      <li><strong>价格区</strong>：现价用 <code>&lt;strong&gt;</code>（语义上是强调的重要数字），原价用 <code>&lt;del&gt;</code>（删除线，语义上表示"被划掉的旧价"）——这两个标签天生就带"强调 / 作废"的含义，比两个 <code>span</code> 更专业。</li>
+      <li><strong>按钮</strong>：真要做跳转用 <code>&lt;a class="btn"&gt;</code>，纯按钮用 <code>&lt;button&gt;</code>。</li>
+    </ul>
+    <h3>结构骨架示意</h3>
+    <blockquote>article.card &gt; div.thumb &gt; img ｜ h3 标题 ｜ p 描述 ｜ 价格区(strong 现价 + del 原价) ｜ a.btn 按钮</blockquote>
+    <p>记住：先把这个"骨架"在脑子里理清，再往里填 CSS。结构稳了，样式怎么折腾都不会乱。</p>
+  </div>
+
+  <div class="card" id="c5">
+    <h2>五、核心样式逐项精讲</h2>
+
+    <h3>1. CSS 变量（<code>:root</code>）</h3>
+    <p>在 <code>:root</code> 里集中定义主题色，比如 <code>--primary: #409eff</code>。后面所有用到蓝色的地方都写 <code>var(--primary)</code>。好处是：全站换色只改一处，不用全局搜索替换。新手容易忽略，但这是"可维护代码"的第一步。</p>
+
+    <h3>2. <code>box-shadow</code> 阴影</h3>
+    <p>语法：<code>box-shadow: 水平偏移 垂直偏移 模糊半径 颜色;</code>。例如 <code>0 6px 24px rgba(20,40,80,.06)</code> 表示"不向左移、向下 6px、模糊 24px、深蓝半透明 6%"。阴影颜色用 <strong>半透明</strong> 才自然，纯黑会很脏。hover 时可以把模糊和透明度调大，让卡片"抬"起来。</p>
+
+    <h3>3. <code>border-radius</code> 圆角</h3>
+    <p>卡片常用 <code>12px</code>，按钮常用 <code>20px</code>（做成胶囊形）。一个值管四个角；想单独调某角可用 <code>border-top-left-radius</code> 等。</p>
+
+    <h3>4. <code>overflow:hidden</code> 防溢出</h3>
+    <p>写在图片区 <code>.thumb</code> 上。作用有二：① 让图片被父级的圆角"裁"出圆角边；② 后面做"hover 图片放大"时，放大超出部分被裁掉，不会溢出卡片。这是卡片项目里最容易被忘、但最关键的细节之一。</p>
+
+    <h3>5. <code>transition</code> 过渡</h3>
+    <p>写在<strong>常态</strong>选择器上，例如 <code>.btn { transition: background .2s; }</code>。这样 hover 变色时会平滑过渡 0.2 秒。新手常犯的错误是把它写在 <code>:hover</code> 里——那样只有"进去"有动画，"移开"会瞬间跳回，体验割裂。</p>
+
+    <h3>6. Flex 对齐（价格行）</h3>
+    <p>价格区用 <code>display:flex; justify-content:space-between;</code> 就能让"现价"靠左、"原价"靠右，两端拉开。按钮想占满整行宽度，就给它 <code>width:100%</code> 或父级 flex 下 <code>flex:1</code>。</p>
+
+    <h3>7. 价格双色排版</h3>
+    <p>现价用主题色或红色（吸引眼球，<code>font-size</code> 大一点），原价用灰色 + <code>&lt;del&gt;</code> 删除线（弱化，表示"过去的价"）。颜色对比越强，越能引导用户注意力。</p>
+
+    <h3>8. 按钮 hover</h3>
+    <p>常态一个背景色，<code>:hover</code> 换一个更深/更亮的背景，配合 <code>transition</code> 平滑变色；想再"活"一点，可加 <code>transform: translateY(-2px)</code> 让按钮轻微上浮。</p>
+
+    <h3>9. 卡片整体居中</h3>
+    <p>用 <code>max-width: 880px; margin: 0 auto;</code> 给外层容器限制最大宽度并水平居中，避免在大屏上卡片被拉得过长。</p>
+  </div>
+
+  <div class="card" id="c6">
+    <h2>六、实现要点（详细展开）</h2>
+    <ul>
+      <li><strong>卡片用固定宽 + 圆角 + 阴影</strong>：固定宽度（如 240px 或 max-width）保证多卡片整齐；圆角 12px 柔化；阴影用半透明深蓝让卡片浮起。</li>
+      <li><strong>图片区域 <code>overflow:hidden</code> 防溢出</strong>：配合圆角裁边，并为后续 hover 放大预留裁切边界。</li>
+      <li><strong>价格用不同颜色区分原价与现价</strong>：现价醒目（色深 / 字号大），原价灰 + 删除线，形成"降价"视觉暗示。</li>
+      <li><strong>按钮 hover 变色用 <code>transition</code> 过渡</strong>：变色平滑，且 transition 写在按钮常态上。</li>
+      <li><strong>可选：多卡片用 <code>flex-wrap</code> 并排展示</strong>：外层容器 <code>display:flex; flex-wrap:wrap; gap:16px;</code>，卡片就能自动并排并在窄屏换行。</li>
+    </ul>
+  </div>
+
+  <div class="card" id="c7">
+    <h2>七、响应式与多卡片并排</h2>
+    <p>单张卡片练熟后，真实场景都是"一排放好几张"。两种主流做法：</p>
+    <h3>做法 A：Flex 并排（简单直观）</h3>
+    <p>外层容器 <code>display:flex; flex-wrap:wrap; gap:16px;</code>，每张卡片给固定宽度（如 <code>width:240px</code> 或 <code>flex:1 1 240px</code>）。窗口够宽就多列，不够就换行。优点是无脑好用。</p>
+    <h3>做法 B：Grid 网格（更规整）</h3>
+    <p>外层 <code>display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr));</code>——这正好是你刚做完的"相册网格"那套灵魂写法，列数随宽度自动算，不需要媒体查询。商品列表和相册网格本质上是同一个布局问题。</p>
+    <h3>卡片宽度怎么选</h3>
+    <ul>
+      <li><strong>固定宽</strong>（如 240px）：每张一样大，简单可控；</li>
+      <li><strong>弹性宽</strong>（<code>flex:1 1 220px</code> 或 <code>minmax</code>）：会自动填满剩余空间，更现代。</li>
+    </ul>
+  </div>
+
+  <div class="card" id="c8">
+    <h2>八、知识点总结</h2>
+    <ul>
+      <li><code>box-shadow</code>：让元素浮起，颜色用半透明更自然；</li>
+      <li><code>border-radius</code>：圆角，数值越大越圆；</li>
+      <li><code>transition</code>：过渡动画，<strong>写在常态</strong>，hover 触发；</li>
+      <li><code>overflow:hidden</code>：裁切圆角 + 防放大溢出；</li>
+      <li>Flex：对齐与并排，<code>justify-content</code> / <code>align-items</code> / <code>flex-wrap</code>；</li>
+      <li>语义标签：<code>article</code> / <code>strong</code> / <code>del</code> 比裸 <code>div</code> / <code>span</code> 更专业；</li>
+      <li>CSS 变量 <code>:root</code>：集中管理主题色，便于维护。</li>
+    </ul>
+  </div>
+
+  <div class="card" id="c9">
+    <h2>九、常见坑与排查</h2>
+    <ul>
+      <li><strong>图片被压变形</strong>：给 <code>img</code> 加 <code>object-fit:cover</code> + 固定高度，按比例裁剪而非硬拉。</li>
+      <li><strong>阴影太重像贴纸</strong>：模糊半径调大（如 20px+）、颜色透明度降到 5%~10%。</li>
+      <li><strong>hover 动画"进有出无"</strong>：检查 <code>transition</code> 是否写在了常态而非 <code>:hover</code> 里。</li>
+      <li><strong>Flex 子元素不收缩</strong>：子元素内容过长会撑破，可加 <code>min-width:0</code> 或 <code>overflow:hidden</code> 让其可收缩。</li>
+      <li><strong>图片放大溢出圆角</strong>：忘了给图片区加 <code>overflow:hidden</code>，放大时方角会戳出圆角卡片。</li>
+    </ul>
+  </div>
+
+  <div class="card" id="c10">
+    <h2>十、扩展方向</h2>
+    <ul>
+      <li><strong>加入购物车按钮</strong>：在按钮旁加一个图标按钮，hover 时弹出"已加入"。</li>
+      <li><strong>响应式多列</strong>：用 Grid 的 <code>auto-fill + minmax</code> 做成随宽度自适应的商品墙。</li>
+      <li><strong>角标标签</strong>：在图片左上角绝对定位一个"新品 / 热销 / 限时"小标签（<code>position:absolute</code> + 父级 <code>relative</code>）。</li>
+      <li><strong>星级评分</strong>：用 ★ 字符 + 半星技巧（或裁剪金色星星）做评分展示。</li>
+      <li><strong>骨架屏</strong>：图片未加载时显示灰色占位块，提升加载体验。</li>
+    </ul>
+    <blockquote>练完这张卡片，你已经具备做"商品列表页"的全部基础。下一步可以挑战：把单卡片扩展成多列商品墙（就是第七节的 Grid 写法），再叠上角标和评分，一个迷你电商首页就成型了。</blockquote>
+  </div>
+
+  <div class="footer">本文档由 CodeBuddy 生成 · 纯 HTML + CSS · 商品卡片（逐项精讲版，不含完整源码）</div>
+</div>
+</body>
+</html>
